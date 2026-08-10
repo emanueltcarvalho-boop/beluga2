@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Banana — Wikipédia</title>
+
+<style>
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #202122;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    color: #36c;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   LAYOUT PRINCIPAL DA WIKIPÉDIA
+   ============================================================ */
+
+#wiki {
+    min-height: 100vh;
+    transition:
+        filter 1.5s ease,
+        opacity 3s ease,
+        transform 2s ease;
+}
+
+#wikiContent {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    padding: 18px 24px;
+    background: #fff;
+    border-right: 1px solid transparent;
+}
+
+.wiki-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.wiki-globe {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #54595d;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: #54595d;
+}
+
+.wiki-brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    line-height: 1;
+    color: #202122;
+}
+
+.wiki-brand small {
+    display: block;
+    font-family: sans-serif;
+    font-size: 10px;
+    color: #54595d;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.sidebar-section {
+    margin-bottom: 24px;
+}
+
+.sidebar-title {
+    color: #54595d;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 4px 0;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   ÁREA CENTRAL
+   ============================================================ */
+
+.main {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 18px 34px 100px;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.topbar {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.search {
+    display: flex;
+    width: 440px;
+    max-width: 100%;
+    height: 36px;
+}
+
+.search input {
+    flex: 1;
+    border: 1px solid #a2a9b1;
+    border-right: none;
+    padding: 7px 10px;
+    outline: none;
+}
+
+.search input:focus {
+    border-color: #36c;
+    box-shadow: inset 0 0 0 1px #36c;
+}
+
+.search button {
+    width: 80px;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    cursor: pointer;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   ABAS
+   ============================================================ */
+
+.page-tabs {
+    border-bottom: 1px solid #a2a9b1;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.tabs-left,
+.tabs-right {
+    display: flex;
+    gap: 20px;
+}
+
+.tab {
+    padding: 8px 0;
+    color: #202122;
+    font-size: 13px;
+}
+
+.tab.active {
+    font-weight: 600;
+    border-bottom: 2px solid #202122;
+}
+
+
+/* ============================================================
+   TÍTULO
+   ============================================================ */
+
+.page-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 40px;
+    line-height: 1.1;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 7px;
+    margin: 0 0 5px;
+}
+
+.subtitle {
+    color: #54595d;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* ============================================================
+   AVISO
+   ============================================================ */
+
+.notice {
+    background: #f8f9fa;
+    border: 1px solid #c8ccd1;
+    padding: 9px 14px;
+    margin: 14px 0 18px;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+
+.article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 30px;
+}
+
+.article {
+    min-width: 0;
+}
+
+.article p {
+    margin: 0.5em 0;
+}
+
+.article h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 28px;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 4px;
+    margin: 28px 0 8px;
+}
+
+.article h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 21px;
+    margin: 20px 0 5px;
+}
+
+.article ul {
+    padding-left: 35px;
+}
+
+
+/* ============================================================
+   ÍNDICE
+   ============================================================ */
+
+.toc {
+    width: max-content;
+    max-width: 100%;
+    min-width: 280px;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 10px 15px;
+    margin: 15px 0 22px;
+}
+
+.toc-title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.toc ul {
+    margin: 0;
+    padding-left: 25px;
+}
+
+
+/* ============================================================
+   INFOBOX
+   ============================================================ */
+
+.infobox {
+    border: 1px solid #a2a9b1;
+    background: #f8f9fa;
+    width: 100%;
+    font-size: 13px;
+}
+
+.infobox-title {
+    background: #eaecf0;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 7px;
+}
+
+.infobox-image {
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+}
+
+.infobox-image img {
+    max-width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+}
+
+.infobox-row {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    border-top: 1px solid #c8ccd1;
+}
+
+.infobox-label {
+    font-weight: bold;
+    padding: 6px 8px;
+}
+
+.infobox-value {
+    padding: 6px 8px;
+}
+
+
+/* ============================================================
+   TABELAS
+   ============================================================ */
+
+.wikitable {
+    border-collapse: collapse;
+    margin: 14px 0;
+    background: #f8f9fa;
+}
+
+.wikitable th,
+.wikitable td {
+    border: 1px solid #a2a9b1;
+    padding: 5px 8px;
+}
+
+.wikitable th {
+    background: #eaecf0;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+    margin-top: 70px;
+    padding-top: 20px;
+    border-top: 1px solid #c8ccd1;
+    color: #54595d;
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   SISTEMA DE EVENTOS
+   ============================================================ */
+
+#eventLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ============================================================
+   CHAMADA DO BELUGA
+   ============================================================ */
+
+.call-card {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+    width: 350px;
+    min-height: 170px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #18191c,
+            #25262b
+        );
+
+    color: #fff;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.55),
+        0 0 0 1px rgba(255,255,255,.08);
+
+    overflow: hidden;
+
+    pointer-events: auto;
+
+    animation:
+        callEntrance .7s cubic-bezier(.2,1.6,.3,1),
+        extravagantShake .48s ease-in-out infinite;
+}
+
+.call-header {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    gap: 12px;
+    background: #111214;
+}
+
+.call-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #5865f2;
+}
+
+.call-info {
+    flex: 1;
+}
+
+.call-name {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.call-status {
+    color: #b5bac1;
+    font-size: 12px;
+}
+
+.call-body {
+    padding: 15px;
+}
+
+.call-text {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.call-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.call-btn {
+    flex: 1;
+    border: none;
+    border-radius: 7px;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform .15s, filter .15s;
+}
+
+.call-btn:hover {
+    transform: scale(1.04);
+    filter: brightness(1.12);
+}
+
+.accept {
+    background: #23a559;
+}
+
+.reject {
+    background: #da373c;
+}
+
+.call-progress {
+    height: 3px;
+    width: 100%;
+    background: #2b2d31;
+}
+
+.call-progress-inner {
+    height: 100%;
+    width: 0;
+    background: #5865f2;
+    animation: callProgress 15s linear forwards;
+}
+
+
+/* ============================================================
+   CHAMADA ACEITA
+   ============================================================ */
+
+.accepted-overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,.88);
+    z-index: 10001;
+    pointer-events: auto;
+}
+
+.accepted-box {
+    width: 430px;
+    max-width: 90vw;
+    text-align: center;
+    background: #18191c;
+    color: white;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 30px 100px rgba(0,0,0,.7);
+    animation: pop .5s ease;
+}
+
+.accepted-box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.accepted-box h2 {
+    margin: 0 0 8px;
+}
+
+.accepted-box p {
+    color: #b5bac1;
+}
+
+
+/* ============================================================
+   NOTIFICAÇÕES DISCORD
+   ============================================================ */
+
+.discord-notifications {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    width: 370px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.discord-notification {
+    background: #111214;
+    color: #f2f3f5;
+    border-radius: 9px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.4),
+        0 0 0 1px rgba(255,255,255,.06);
+
+    animation:
+        notificationIn .4s ease,
+        notificationFloat 2s ease-in-out infinite;
+}
+
+.notification-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-user {
+    font-size: 13px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.notification-message {
+    font-size: 13px;
+    color: #dbdee1;
+}
+
+
+/* ============================================================
+   BELUGA GIGANTE
+   ============================================================ */
+
+.beluga-doom {
+    position: fixed;
+    inset: 0;
+    z-index: 10002;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    background: rgba(0,0,0,.75);
+}
+
+.beluga-doom img {
+    width: min(65vw, 700px);
+    max-height: 75vh;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 30px #5865f2)
+        drop-shadow(0 0 70px rgba(88,101,242,.8));
+
+    animation:
+        giantBeluga .7s ease-in-out infinite;
+}
+
+.doom-countdown {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: white;
+    font-size: clamp(60px, 10vw, 150px);
+    font-weight: 900;
+
+    text-shadow:
+        0 0 20px #fff,
+        0 0 50px #5865f2;
+}
+
+.doom-title {
+    position: absolute;
+    bottom: 35px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+
+/* ============================================================
+   CONTAGEM FINAL
+   ============================================================ */
+
+.final-countdown {
+    position: fixed;
+    inset: 0;
+    z-index: 10003;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(150,0,0,.4),
+            rgba(0,0,0,.98)
+        );
+}
+
+.final-number {
+    font-size: min(30vw, 300px);
+    font-weight: 900;
+    color: #fff;
+
+    text-shadow:
+        0 0 20px red,
+        0 0 80px red;
+
+    animation:
+        finalShake .15s infinite;
+}
+
+
+/* ============================================================
+   EFEITO NEGATIVO
+   ============================================================ */
+
+body.negative {
+    background: #000;
+}
+
+body.negative #wiki {
+    filter:
+        invert(1)
+        hue-rotate(180deg)
+        saturate(1.4)
+        contrast(1.35);
+
+    transition:
+        filter 5s linear,
+        opacity 3s linear;
+}
+
+body.fade-text #wiki {
+    opacity: 0;
+    transition: opacity 3s linear;
+}
+
+body.blackout #wiki {
+    opacity: 0;
+}
+
+.black-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 999999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.black-screen.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* ============================================================
+   ANIMAÇÕES
+   ============================================================ */
+
+@keyframes callEntrance {
+    from {
+        opacity: 0;
+        transform:
+            translateX(150%)
+            rotate(20deg)
+            scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateX(0)
+            rotate(0)
+            scale(1);
+    }
+}
+
+@keyframes extravagantShake {
+    0% {
+        transform:
+            translate(0,0)
+            rotate(0deg)
+            scale(1);
+    }
+
+    15% {
+        transform:
+            translate(-8px,5px)
+            rotate(-3deg)
+            scale(1.02);
+    }
+
+    30% {
+        transform:
+            translate(10px,-8px)
+            rotate(4deg)
+            scale(.98);
+    }
+
+    45% {
+        transform:
+            translate(-13px,7px)
+            rotate(-5deg)
+            scale(1.04);
+    }
+
+    60% {
+        transform:
+            translate(11px,4px)
+            rotate(5deg)
+            scale(.97);
+    }
+
+    75% {
+        transform:
+            translate(-7px,-5px)
+            rotate(-3deg)
+            scale(1.02);
+    }
+
+    100% {
+        transform:
+            translate(0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+@keyframes callProgress {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes notificationIn {
+    from {
+        opacity: 0;
+        transform:
+            translateX(120%)
+            scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateX(0)
+            scale(1);
+    }
+}
+
+@keyframes notificationFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.3) rotate(-10deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.06) rotate(2deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes giantBeluga {
+    0% {
+        transform:
+            translate(-20px,-10px)
+            rotate(-5deg)
+            scale(1);
+    }
+
+    25% {
+        transform:
+            translate(25px,15px)
+            rotate(5deg)
+            scale(1.08);
+    }
+
+    50% {
+        transform:
+            translate(-15px,20px)
+            rotate(-4deg)
+            scale(.95);
+    }
+
+    75% {
+        transform:
+            translate(20px,-20px)
+            rotate(6deg)
+            scale(1.05);
+    }
+
+    100% {
+        transform:
+            translate(-20px,-10px)
+            rotate(-5deg)
+            scale(1);
+    }
+}
+
+@keyframes finalShake {
+    0% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(-10px,8px);
+    }
+
+    50% {
+        transform: translate(10px,-8px);
+    }
+
+    75% {
+        transform: translate(-8px,-10px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 12px 18px 70px;
+    }
+
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .user-menu {
+        justify-content: flex-end;
+    }
+
+    .call-card {
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        width: auto;
+    }
+
+    .discord-notifications {
+        width: calc(100% - 20px);
+        left: 10px;
+        right: 10px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- =========================================================
+     CONTEÚDO PRINCIPAL
+     ========================================================= -->
+
+<div id="wiki">
+
+<div id="wikiContent">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="wiki-logo">
+
+            <div class="wiki-globe">
+                W
+            </div>
+
+            <div class="wiki-brand">
+                WIKIPÉDIA
+                <small>A ENCICLOPÉDIA LIVRE</small>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                NAVEGAÇÃO
+            </div>
+
+            <a href="#">Página principal</a>
+            <a href="#">Conteúdo destacado</a>
+            <a href="#">Eventos atuais</a>
+            <a href="#">Esplanada</a>
+            <a href="#">Página aleatória</a>
+            <a href="#">Portais</a>
+            <a href="#">Páginas especiais</a>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                COLABORAÇÃO
+            </div>
+
+            <a href="#">Boas-vindas</a>
+            <a href="#">Ajuda</a>
+            <a href="#">Páginas de testes públicas</a>
+            <a href="#">Mudanças recentes</a>
+            <a href="#">Manutenção</a>
+            <a href="#">Criar página</a>
+            <a href="#">Páginas novas</a>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                FERRAMENTAS
+            </div>
+
+            <a href="#">Páginas afluentes</a>
+            <a href="#">Alterações relacionadas</a>
+            <a href="#">Enviar ficheiro</a>
+            <a href="#">Hiperligação permanente</a>
+            <a href="#">Informação da página</a>
+            <a href="#">Citar esta página</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <form class="search" onsubmit="return false;">
+
+                <input
+                    type="search"
+                    placeholder="Pesquisar na Wikipédia"
+                    aria-label="Pesquisar na Wikipédia"
+                >
+
+                <button>
+                    Procurar
+                </button>
+
+            </form>
+
+
+            <div class="user-menu">
+
+                <a href="#">Doar</a>
+                <a href="#">Criar conta</a>
+                <a href="#">Iniciar sessão</a>
+
+            </div>
+
+        </header>
+
+
+        <!-- TABS -->
+
+        <div class="page-tabs">
+
+            <div class="tabs-left">
+
+                <a class="tab active" href="#">
+                    Artigo
+                </a>
+
+                <a class="tab" href="#">
+                    Discussão
+                </a>
+
+            </div>
+
+
+            <div class="tabs-right">
+
+                <a class="tab active" href="#">
+                    Ler
+                </a>
+
+                <a class="tab" href="#">
+                    Editar
+                </a>
+
+                <a class="tab" href="#">
+                    Ver histórico
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- TÍTULO -->
+
+        <h1 class="page-title">
+            Banana
+        </h1>
+
+        <div class="subtitle">
+            Origem: Wikipédia, a enciclopédia livre.
+        </div>
+
+
+        <!-- AVISO -->
+
+        <div class="notice">
+
+            Esta página cita fontes, mas que não cobrem todo o conteúdo.
+            Ajude a inserir referências.
+
+        </div>
+
+
+        <!-- ARTICLE -->
+
+        <div class="article-layout">
+
+
+            <article class="article">
+
+
+                <!-- ÍNDICE -->
+
+                <nav class="toc">
+
+                    <div class="toc-title">
+                        Conteúdo
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            <a href="#etimologia">
+                                1 Etimologia
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#caracteristicas">
+                                2 Características
+                            </a>
+
+                            <ul>
+
+                                <li>
+                                    <a href="#generalidades">
+                                        2.1 Generalidades
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#flor">
+                                        2.2 Flor da banana
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#casca">
+                                        2.3 Casca da banana
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="#nutricao">
+                                        2.4 Valor nutricional
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li>
+                            <a href="#historia">
+                                3 História
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#usos">
+                                4 Variedades e usos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#producao">
+                                5 Produção e comércio
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#cultura">
+                                6 Aspectos culturais
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+                <!-- INTRODUÇÃO -->
+
+                <p>
+                    <b>Banana</b>, pacoba ou pacova é uma pseudobaga da
+                    bananeira, uma planta herbácea vivaz da família
+                    Musaceae e do género <i>Musa</i>.
+                </p>
+
+
+                <p>
+                    São cultivadas em muitos países, especialmente em
+                    regiões tropicais. Originárias do sudeste da Ásia,
+                    atualmente são cultivadas em praticamente todas as
+                    regiões tropicais do planeta.
+                </p>
+
+
+                <p>
+                    Vulgarmente, o termo banana refere-se às frutas de
+                    polpa macia e doce que podem ser consumidas cruas.
+                    Existem também variedades de cultivo de polpa mais
+                    rija e casca mais firme, geralmente consumidas
+                    cozinhadas.
+                </p>
+
+
+                <p>
+                    As bananas formam-se em cachos na parte superior dos
+                    pseudocaules que nascem de um verdadeiro caule
+                    subterrâneo, chamado rizoma ou cormo.
+                </p>
+
+
+                <!-- ETIMOLOGIA -->
+
+                <h2 id="etimologia">
+                    Etimologia
+                </h2>
+
+                <p>
+                    "Banana" é um termo associado a línguas africanas
+                    e entrou no português através das regiões da costa
+                    ocidental africana. O termo pacoba ou pacova possui
+                    origem tupi.
+                </p>
+
+
+                <!-- CARACTERÍSTICAS -->
+
+                <h2 id="caracteristicas">
+                    Características
+                </h2>
+
+
+                <h3 id="generalidades">
+                    Generalidades
+                </h3>
+
+                <p>
+                    A banana pode apresentar coloração verde quando
+                    imatura, tornando-se amarela ou avermelhada quando
+                    madura. Seu formato é alongado e varia conforme a
+                    variedade cultivada.
+                </p>
+
+                <p>
+                    A polpa pode ser mole ou firme e apresenta sabor
+                    normalmente doce. A fruta pode formar-se sem
+                    fecundação prévia, característica conhecida como
+                    partenocarpia.
+                </p>
+
+
+                <h3 id="flor">
+                    Umbigo, flor, coração ou mangará da banana
+                </h3>
+
+                <p>
+                    Da parte inferior do cacho da banana ainda imaturo
+                    sai um pendão e, em seu extremo, destaca-se um cone
+                    de coloração diferenciada que corresponde à flor
+                    da bananeira.
+                </p>
+
+                <p>
+                    Popularmente, essa estrutura pode ser chamada de
+                    umbigo da banana, coração da bananeira ou mangará.
+                </p>
+
+
+                <h3 id="casca">
+                    Casca da banana
+                </h3>
+
+                <p>
+                    A casca da banana contém nutrientes, açúcares
+                    naturais e minerais. Pode ser utilizada em diversas
+                    preparações alimentícias.
+                </p>
+
+
+                <h3 id="nutricao">
+                    Valor nutricional
+                </h3>
+
+                <p>
+                    Valores aproximados para 100 gramas de banana:
+                </p>
+
+
+                <table class="wikitable">
+
+                    <tr>
+                        <th>Componente</th>
+                        <th>Quantidade</th>
+                    </tr>
+
+                    <tr>
+                        <td>Água</td>
+                        <td>74,26 g</td>
+                    </tr>
+
+                    <tr>
+                        <td>Energia</td>
+                        <td>92 kcal</td>
+                    </tr>
+
+                    <tr>
+                        <td>Proteína</td>
+                        <td>1,03 g</td>
+                    </tr>
+
+                    <tr>
+                        <td>Carboidratos</td>
+                        <td>23,43 g</td>
+                    </tr>
+
+                    <tr>
+                        <td>Fibra dietética</td>
+                        <td>2,4 g</td>
+                    </tr>
+
+                    <tr>
+                        <td>Potássio</td>
+                        <td>396 mg</td>
+                    </tr>
+
+                </table>
+
+
+                <!-- HISTÓRIA -->
+
+                <h2 id="historia">
+                    História
+                </h2>
+
+                <p>
+                    A banana possui uma longa história de cultivo nas
+                    regiões tropicais da Ásia e posteriormente espalhou-se
+                    para outras partes do mundo através do comércio e
+                    das migrações humanas.
+                </p>
+
+
+                <!-- USOS -->
+
+                <h2 id="usos">
+                    Variedades e usos
+                </h2>
+
+                <p>
+                    Existem numerosas variedades de banana, utilizadas
+                    tanto para consumo fresco como para preparação de
+                    alimentos cozidos, assados ou fritos.
+                </p>
+
+                <p>
+                    Entre as variedades encontradas no Brasil estão
+                    banana-prata, banana-nanica, banana-maçã e
+                    banana-da-terra.
+                </p>
+
+
+                <!-- PRODUÇÃO -->
+
+                <h2 id="producao">
+                    Produção e comércio
+                </h2>
+
+                <p>
+                    A banana é uma das frutas tropicais de maior
+                    importância econômica. Grande parte da produção é
+                    destinada ao consumo interno nos países produtores,
+                    enquanto uma parcela é comercializada
+                    internacionalmente.
+                </p>
+
+
+                <!-- CULTURA -->
+
+                <h2 id="cultura">
+                    Aspectos culturais
+                </h2>
+
+                <p>
+                    A banana aparece em diversas tradições culinárias,
+                    expressões populares, obras artísticas e costumes
+                    de diferentes regiões.
+                </p>
+
+
+                <div class="footer">
+
+                    Esta é uma recriação visual local inspirada na
+                    interface da Wikipédia.
+
+                    <br><br>
+
+                    Última alteração simulada: 10 de agosto de 2026.
+
+                </div>
+
+
+            </article>
+
+
+            <!-- =================================================
+                 INFOBOX
+                 ================================================= -->
+
+            <aside>
+
+                <div class="infobox">
+
+                    <div class="infobox-title">
+                        Banana
+                    </div>
+
+
+                    <div class="infobox-image">
+
+                        <!--
+                            IMPORTANTE:
+                            images.png deve estar na mesma pasta
+                            deste index.html.
+                        -->
+
+                        <img
+                            src="C:\Users\Aluno\Downloads\html\Bananas_(Alabama_Extension).jpg"
+                            alt="Imagem da banana"
+                        >
+
+                    </div>
+
+
+                    <div class="infobox-row">
+
+                        <div class="infobox-label">
+                            Reino
+                        </div>
+
+                        <div class="infobox-value">
+                            Plantae
+                        </div>
+
+                    </div>
+
+
+                    <div class="infobox-row">
+
+                        <div class="infobox-label">
+                            Divisão
+                        </div>
+
+                        <div class="infobox-value">
+                            Magnoliophyta
+                        </div>
+
+                    </div>
+
+
+                    <div class="infobox-row">
+
+                        <div class="infobox-label">
+                            Classe
+                        </div>
+
+                        <div class="infobox-value">
+                            Liliopsida
+                        </div>
+
+                    </div>
+
+
+                    <div class="infobox-row">
+
+                        <div class="infobox-label">
+                            Ordem
+                        </div>
+
+                        <div class="infobox-value">
+                            Zingiberales
+                        </div>
+
+                    </div>
+
+
+                    <div class="infobox-row">
+
+                        <div class="infobox-label">
+                            Família
+                        </div>
+
+                        <div class="infobox-value">
+                            Musaceae
+                        </div>
+
+                    </div>
+
+
+                    <div class="infobox-row">
+
+                        <div class="infobox-label">
+                            Género
+                        </div>
+
+                        <div class="infobox-value">
+                            <i>Musa</i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     CAMADA DOS EVENTOS
+     ========================================================= -->
+
+<div id="eventLayer">
+
+
+    <!-- =====================================================
+         CHAMADA
+         ===================================================== -->
+
+    <div
+        id="callCard"
+        class="call-card hidden"
+    >
+
+        <div class="call-header">
+
+            <img
+                class="call-avatar"
+                src="images.png"
+                alt="Beluga"
+            >
+
+            <div class="call-info">
+
+                <div class="call-name">
+                    Beluga
+                </div>
+
+                <div class="call-status">
+                    chamada recebida...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="call-body">
+
+            <div class="call-text">
+                📞 Beluga está chamando você...
+            </div>
+
+            <div class="call-buttons">
+
+                <button
+                    class="call-btn accept"
+                    id="acceptCall"
+                >
+                    Aceitar
+                </button>
+
+                <button
+                    class="call-btn reject"
+                    id="rejectCall"
+                >
+                    Recusar
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="call-progress">
+
+            <div class="call-progress-inner"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NOTIFICAÇÕES
+         ===================================================== -->
+
+    <div
+        id="discordNotifications"
+        class="discord-notifications"
+    ></div>
+
+
+    <!-- =====================================================
+         BELUGA GIGANTE
+         ===================================================== -->
+
+    <div
+        id="belugaDoom"
+        class="beluga-doom hidden"
+    >
+
+        <div
+            id="doomCountdown"
+            class="doom-countdown"
+        >
+            7
+        </div>
+
+        <img
+            src="C:\Users\Aluno\Downloads\html\0b172696690ddb9d1f358eaab5016de0.webp"
+            alt="Beluga"
+        >
+
+        <div class="doom-title">
+            ATENDA A CHAMADA
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTAGEM FINAL
+         ===================================================== -->
+
+    <div
+        id="finalCountdown"
+        class="final-countdown hidden"
+    >
+
+        <div
+            id="finalNumber"
+            class="final-number"
+        >
+            7
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     ÁUDIO
+     ========================================================= -->
+
+<audio
+    id="callAudio"
+    src="jeremayjimenez-discord-sfx-calling-250633.mp3"
+    preload="auto"
+></audio>
+
+<audio
+    id="notificationAudio"
+    src="discord-notification.mp3"
+    preload="auto"
+></audio>
+
+<audio
+    id="roarAudio"
+    src="eren-titan-roar.mp3"
+    preload="auto"
+></audio>
+
+<audio
+    id="ramielAudio"
+    src="ramiel-attack-scream.mp3"
+    preload="auto"
+></audio>
+
+
+<script>
+
+/* ============================================================
+   CONFIGURAÇÃO
+   ============================================================ */
+
+const CONFIG = {
+
+    // 25 segundos até primeira chamada
+    firstCallDelay: 25000,
+
+    // chamada dura 15 segundos
+    callDuration: 15000,
+
+    // áudio da chamada será repetido 3 vezes
+    callAudioLoops: 3,
+
+    // notificações após recusar
+    notificationInterval: 3500,
+
+    // 10 segundos depois da recusa
+    giantBelugaDelay: 10000,
+
+    // contagem gigante
+    giantCountdownStart: 7,
+
+    // 15 segundos após recusar
+    finalDelay: 15000,
+
+    // duração do áudio Ramiel
+    ramielDuration: 5000,
+
+    // depois de 3 segundos as letras desaparecem
+    textFadeDelay: 3000
+
+};
+
+
+/* ============================================================
+   ELEMENTOS
+   ============================================================ */
+
+const callCard =
+    document.getElementById("callCard");
+
+const acceptCall =
+    document.getElementById("acceptCall");
+
+const rejectCall =
+    document.getElementById("rejectCall");
+
+const discordNotifications =
+    document.getElementById("discordNotifications");
+
+const belugaDoom =
+    document.getElementById("belugaDoom");
+
+const doomCountdown =
+    document.getElementById("doomCountdown");
+
+const finalCountdown =
+    document.getElementById("finalCountdown");
+
+const finalNumber =
+    document.getElementById("finalNumber");
+
+const callAudio =
+    document.getElementById("callAudio");
+
+const notificationAudio =
+    document.getElementById("notificationAudio");
+
+const roarAudio =
+    document.getElementById("roarAudio");
+
+const ramielAudio =
+    document.getElementById("ramielAudio");
+
+
+/* ============================================================
+   ESTADO GLOBAL
+   ============================================================ */
+
+let state = {
+
+    cycle: 0,
+
+    callActive: false,
+
+    callRejected: false,
+
+    callAccepted: false,
+
+    notificationsStarted: false,
+
+    doomStarted: false,
+
+    finalStarted: false,
+
+    notificationTimer: null,
+
+    giantTimer: null,
+
+    finalTimer: null,
+
+    callTimer: null
+
+};
+
+
+/* ============================================================
+   DESBLOQUEIO DO ÁUDIO
+   ============================================================ */
+
+/*
+   Navegadores modernos podem impedir autoplay de áudio.
+
+   Qualquer primeiro clique do usuário serve para "liberar"
+   o contexto de áudio.
+
+   Não precisamos tocar nada nesse momento.
+*/
+
+let audioUnlocked = false;
+
+document.addEventListener(
+    "click",
+    unlockAudio,
+    { once: true }
+);
+
+function unlockAudio() {
+
+    audioUnlocked = true;
+
+    [
+        callAudio,
+        notificationAudio,
+        roarAudio,
+        ramielAudio
+    ].forEach(audio => {
+
+        audio.load();
+
+    });
+
+}
+
+
+/* ============================================================
+   UTILITÁRIO PARA TOCAR ÁUDIO
+   ============================================================ */
+
+function safePlay(audio) {
+
+    audio.currentTime = 0;
+
+    const promise = audio.play();
+
+    if (promise !== undefined) {
+
+        promise.catch(() => {
+
+            /*
+             * Autoplay bloqueado pelo navegador.
+             *
+             * O sistema visual continua funcionando.
+             */
+
+            console.warn(
+                "O navegador bloqueou o autoplay:",
+                audio.src
+            );
+
+        });
+
+    }
+
+}
+
+
+/* ============================================================
+   REPETIR ÁUDIO EXATAMENTE 3 VEZES
+   ============================================================ */
+
+function playCallThreeTimes() {
+
+    let count = 0;
+
+    callAudio.pause();
+    callAudio.currentTime = 0;
+
+    function playNext() {
+
+        if (count >= CONFIG.callAudioLoops) {
+
+            return;
+
+        }
+
+        count++;
+
+        callAudio.currentTime = 0;
+
+        const p = callAudio.play();
+
+        if (p) {
+
+            p.catch(() => {});
+
+        }
+
+    }
+
+
+    callAudio.onended = () => {
+
+        if (count < CONFIG.callAudioLoops) {
+
+            playNext();
+
+        }
+
+    };
+
+
+    playNext();
+
+}
+
+
+/* ============================================================
+   PRIMEIRA CHAMADA
+   ============================================================ */
+
+function showCall() {
+
+    if (state.finalStarted) {
+        return;
+    }
+
+    state.callActive = true;
+    state.callRejected = false;
+    state.callAccepted = false;
+
+    callCard.classList.remove("hidden");
+
+    /*
+     * Reinicia a animação de entrada.
+     */
+
+    callCard.style.animation = "none";
+
+    void callCard.offsetWidth;
+
+    callCard.style.animation = `
+        callEntrance .7s cubic-bezier(.2,1.6,.3,1),
+        extravagantShake .48s ease-in-out infinite
+    `;
+
+
+    playCallThreeTimes();
+
+
+    /*
+     * Depois de 15 segundos a chamada é encerrada
+     * automaticamente.
+     */
+
+    state.callTimer =
+        setTimeout(() => {
+
+            if (state.callActive) {
+
+                rejectCallAction();
+
+            }
+
+        }, CONFIG.callDuration);
+
+}
+
+
+/* ============================================================
+   ACEITAR CHAMADA
+   ============================================================ */
+
+acceptCall.addEventListener(
+    "click",
+    acceptCallAction
+);
+
+
+function acceptCallAction() {
+
+    if (!state.callActive) {
+        return;
+    }
+
+    state.callActive = false;
+    state.callAccepted = true;
+
+    clearTimeout(state.callTimer);
+
+    callAudio.pause();
+
+    callCard.classList.add("hidden");
+
+
+    /*
+     * Beluga imediatamente "recusa".
+     */
+
+    showBelugaRejected();
+
+}
+
+
+/* ============================================================
+   BELUGA RECUSOU
+   ============================================================ */
+
+function showBelugaRejected() {
+
+    const overlay =
+        document.createElement("div");
+
+    overlay.className =
+        "accepted-overlay";
+
+    overlay.innerHTML = `
+
+        <div class="accepted-box">
+
+            <img src="images.png">
+
+            <h2>Beluga recusou.</h2>
+
+            <p>
+                Você atendeu, mas Beluga recusou a chamada.
+            </p>
+
+            <p>
+                Preparando nova chamada...
+            </p>
+
+        </div>
+
+    `;
+
+    document
+        .getElementById("eventLayer")
+        .appendChild(overlay);
+
+
+    /*
+     * Fecha a mensagem e reinicia o ciclo.
+     */
+
+    setTimeout(() => {
+
+        overlay.remove();
+
+        state.cycle++;
+
+        /*
+         * Novo ciclo começa depois de 25 segundos.
+         */
+
+        setTimeout(
+            showCall,
+            CONFIG.firstCallDelay
+        );
+
+    }, 3000);
+
+}
+
+
+/* ============================================================
+   RECUSAR
+   ============================================================ */
+
+rejectCall.addEventListener(
+    "click",
+    rejectCallAction
+);
+
+
+function rejectCallAction() {
+
+    if (!state.callActive) {
+        return;
+    }
+
+    state.callActive = false;
+    state.callRejected = true;
+
+    clearTimeout(state.callTimer);
+
+    callAudio.pause();
+
+    callCard.classList.add("hidden");
+
+    startDiscordNotifications();
+
+    /*
+     * 10 segundos depois:
+     * Beluga gigante.
+     */
+
+    state.giantTimer =
+        setTimeout(
+            showGiantBeluga,
+            CONFIG.giantBelugaDelay
+        );
+
+
+    /*
+     * 15 segundos depois:
+     * evento final.
+     */
+
+    state.finalTimer =
+        setTimeout(
+            startFinalSequence,
+            CONFIG.finalDelay
+        );
+
+}
+
+
+/* ============================================================
+   NOTIFICAÇÕES DISCORD
+   ============================================================ */
+
+const messages = [
+
+    "ATENDE",
+
+    "ATENDE A CHAMADA.",
+
+    "Você precisa atender a todo custo.",
+
+    "Por que você recusou?",
+
+    "Atenda imediatamente.",
+
+    "Último aviso...",
+
+    "VOCÊ PRECISA ATENDER."
+
+];
+
+
+function startDiscordNotifications() {
+
+    if (state.notificationsStarted) {
+        return;
+    }
+
+    state.notificationsStarted = true;
+
+    let index = 0;
+
+
+    function notificationLoop() {
+
+        if (state.doomStarted ||
+            state.finalStarted) {
+
+            return;
+
+        }
+
+
+        createDiscordNotification(
+            messages[
+                index % messages.length
+            ]
+        );
+
+
+        index++;
+
+
+        /*
+         * Som de notificação.
+         */
+
+        safePlay(notificationAudio);
+
+
+        state.notificationTimer =
+            setTimeout(
+                notificationLoop,
+                CONFIG.notificationInterval
+            );
+
+    }
+
+
+    notificationLoop();
+
+}
+
+
+/* ============================================================
+   CRIAR NOTIFICAÇÃO
+   ============================================================ */
+
+function createDiscordNotification(message) {
+
+    const notification =
+        document.createElement("div");
+
+    notification.className =
+        "discord-notification";
+
+
+    notification.innerHTML = `
+
+        <img
+            src="images.png"
+            class="notification-avatar"
+        >
+
+        <div class="notification-content">
+
+            <div class="notification-user">
+                Beluga
+            </div>
+
+            <div class="notification-message">
+                ${escapeHTML(message)}
+            </div>
+
+        </div>
+
+    `;
+
+
+    discordNotifications.prepend(
+        notification
+    );
+
+
+    /*
+     * Limita a quantidade visível.
+     */
+
+    while (
+        discordNotifications.children.length > 5
+    ) {
+
+        discordNotifications.lastChild.remove();
+
+    }
+
+}
+
+
+/* ============================================================
+   PROTEÇÃO BÁSICA CONTRA HTML NAS MENSAGENS
+   ============================================================ */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+
+/* ============================================================
+   BELUGA GIGANTE
+   ============================================================ */
+
+function showGiantBeluga() {
+
+    if (state.finalStarted) {
+        return;
+    }
+
+    state.doomStarted = true;
+
+    clearTimeout(
+        state.notificationTimer
+    );
+
+
+    /*
+     * Remove notificações.
+     */
+
+    discordNotifications.innerHTML = "";
+
+
+    /*
+     * Mostra Beluga gigante.
+     */
+
+    belugaDoom.classList.remove(
+        "hidden"
+    );
+
+
+    /*
+     * Toca o rugido.
+     */
+
+    safePlay(roarAudio);
+
+
+    /*
+     * Contagem 7 6 5 4 3 2 1
+     */
+
+    runDoomCountdown();
+
+}
+
+
+/* ============================================================
+   CONTAGEM DO BELUGA
+   ============================================================ */
+
+function runDoomCountdown() {
+
+    let number =
+        CONFIG.giantCountdownStart;
+
+    doomCountdown.textContent =
+        number;
+
+
+    const interval =
+        setInterval(() => {
+
+            number--;
+
+            if (number <= 0) {
+
+                clearInterval(interval);
+
+                doomCountdown.textContent =
+                    "ATENDA";
+
+                return;
+
+            }
+
+            doomCountdown.textContent =
+                number;
+
+        }, 1000);
+
+}
+
+
+/* ============================================================
+   EVENTO FINAL
+   ============================================================ */
+
+function startFinalSequence() {
+
+    if (state.finalStarted) {
+        return;
+    }
+
+    state.finalStarted = true;
+
+    clearTimeout(
+        state.notificationTimer
+    );
+
+    clearTimeout(
+        state.giantTimer
+    );
+
+
+    /*
+     * Para tudo.
+     */
+
+    callAudio.pause();
+
+    notificationAudio.pause();
+
+    roarAudio.pause();
+
+
+    /*
+     * Remove notificações.
+     */
+
+    discordNotifications.innerHTML = "";
+
+
+    /*
+     * Remove Beluga gigante.
+     */
+
+    belugaDoom.classList.add(
+        "hidden"
+    );
+
+
+    /*
+     * Começa contagem final.
+     */
+
+    finalCountdown.classList.remove(
+        "hidden"
+    );
+
+
+    runFinalCountdown();
+
+}
+
+
+/* ============================================================
+   CONTAGEM FINAL 7 -> 1
+   ============================================================ */
+
+function runFinalCountdown() {
+
+    let number = 7;
+
+    finalNumber.textContent =
+        number;
+
+
+    const interval =
+        setInterval(() => {
+
+            number--;
+
+
+            if (number <= 0) {
+
+                clearInterval(interval);
+
+                finalCountdown.classList.add(
+                    "hidden"
+                );
+
+                executeNegativeSequence();
+
+                return;
+
+            }
+
+
+            finalNumber.textContent =
+                number;
+
+        }, 1000);
+
+}
+
+
+/* ============================================================
+   SEQUÊNCIA NEGATIVA
+   ============================================================ */
+
+function executeNegativeSequence() {
+
+    /*
+     * Ativa negativo gradualmente.
+     */
+
+    document.body.classList.add(
+        "negative"
+    );
+
+
+    /*
+     * Toca Ramiel.
+     */
+
+    safePlay(ramielAudio);
+
+
+    /*
+     * Após 3 segundos:
+     * letras começam a desaparecer.
+     */
+
+    setTimeout(() => {
+
+        document.body.classList.add(
+            "fade-text"
+        );
+
+    }, CONFIG.textFadeDelay);
+
+
+    /*
+     * Aos 5 segundos:
+     * tela completamente preta.
+     */
+
+    setTimeout(() => {
+
+        document.body.classList.add(
+            "blackout"
+        );
+
+
+        const black =
+            document.createElement("div");
+
+        black.className =
+            "black-screen";
+
+        document.body.appendChild(
+            black
+        );
+
+
+        requestAnimationFrame(() => {
+
+            black.classList.add(
+                "visible"
+            );
+
+        });
+
+    }, CONFIG.ramielDuration);
+
+}
+
+
+/* ============================================================
+   TIMER INICIAL — 25 SEGUNDOS
+   ============================================================ */
+
+setTimeout(() => {
+
+    showCall();
+
+}, CONFIG.firstCallDelay);
+
+
+/* ============================================================
+   ATALHOS DE TESTE
+   ============================================================ */
+
+/*
+   Para testar sem esperar 25 segundos:
+   
+   F2 = chamada
+   F3 = notificações
+   F4 = Beluga gigante
+   F5 = sequência final
+*/
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "F2") {
+
+            event.preventDefault();
+
+            showCall();
+
+        }
+
+        if (event.key === "F3") {
+
+            event.preventDefault();
+
+            startDiscordNotifications();
+
+        }
+
+        if (event.key === "F4") {
+
+            event.preventDefault();
+
+            showGiantBeluga();
+
+        }
+
+        if (event.key === "F5") {
+
+            event.preventDefault();
+
+            startFinalSequence();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

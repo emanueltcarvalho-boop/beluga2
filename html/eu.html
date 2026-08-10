@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEME BUTTON // ULTRA</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --purple: #8b5cf6;
+        --blue: #00d9ff;
+        --pink: #ff2bd6;
+        --dark: #05050c;
+        --panel: rgba(14, 14, 30, .78);
+    }
+
+    body {
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(139,92,246,.22), transparent 25%),
+            radial-gradient(circle at 85% 80%, rgba(0,217,255,.18), transparent 25%),
+            #05050c;
+    }
+
+    /* Fundo animado */
+    .background {
+        position: fixed;
+        inset: 0;
+        z-index: -5;
+        overflow: hidden;
+    }
+
+    .grid {
+        position: absolute;
+        inset: -50%;
+        background-image:
+            linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+        background-size: 55px 55px;
+        transform: perspective(600px) rotateX(60deg);
+        animation: gridMove 12s linear infinite;
+    }
+
+    @keyframes gridMove {
+        from { transform: perspective(600px) rotateX(60deg) translateY(0); }
+        to   { transform: perspective(600px) rotateX(60deg) translateY(55px); }
+    }
+
+    .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: .35;
+        animation: float 8s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+        width: 280px;
+        height: 280px;
+        background: var(--purple);
+        top: 5%;
+        left: 8%;
+    }
+
+    .orb.two {
+        width: 240px;
+        height: 240px;
+        background: var(--blue);
+        right: 10%;
+        bottom: 5%;
+        animation-delay: -3s;
+    }
+
+    @keyframes float {
+        from { transform: translate(0,0) scale(1); }
+        to { transform: translate(70px,-50px) scale(1.25); }
+    }
+
+    /* Interface */
+    .app {
+        width: min(1100px, 92vw);
+        height: min(720px, 88vh);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 30px;
+        background: var(--panel);
+        backdrop-filter: blur(22px);
+        box-shadow:
+            0 30px 100px rgba(0,0,0,.65),
+            inset 0 0 80px rgba(139,92,246,.05);
+        overflow: hidden;
+    }
+
+    .topbar {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        border-bottom: 1px solid rgba(255,255,255,.09);
+        background: rgba(255,255,255,.025);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 900;
+        letter-spacing: 2px;
+    }
+
+    .logo-dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #00ff91;
+        box-shadow: 0 0 20px #00ff91;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        50% { transform: scale(.65); opacity: .5; }
+    }
+
+    .status {
+        color: #00ff91;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .content {
+        height: calc(100% - 72px);
+        display: grid;
+        place-items: center;
+        padding: 30px;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .title {
+        font-size: clamp(38px, 7vw, 78px);
+        line-height: .9;
+        font-weight: 1000;
+        letter-spacing: -5px;
+        text-shadow:
+            0 0 10px rgba(139,92,246,.7),
+            0 0 40px rgba(0,217,255,.2);
+    }
+
+    .title span {
+        background: linear-gradient(
+            90deg,
+            #fff,
+            #b794ff,
+            #00d9ff,
+            #ff2bd6,
+            #fff
+        );
+        background-size: 300%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientText 5s linear infinite;
+    }
+
+    @keyframes gradientText {
+        to { background-position: 300%; }
+    }
+
+    .subtitle {
+        margin-top: 18px;
+        color: #8d8da5;
+        font-size: 14px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    /* Botão */
+    .meme-button {
+        position: relative;
+        margin-top: 45px;
+        width: 280px;
+        height: 100px;
+        border: 0;
+        border-radius: 24px;
+        color: white;
+        cursor: pointer;
+        font-size: 26px;
+        font-weight: 1000;
+        letter-spacing: 2px;
+        background:
+            linear-gradient(135deg, #7c3aed, #2563eb, #db2777);
+        background-size: 200% 200%;
+        box-shadow:
+            0 15px 40px rgba(124,58,237,.35),
+            inset 0 1px rgba(255,255,255,.3);
+        transition: .25s;
+        animation: buttonGradient 5s ease infinite;
+        overflow: hidden;
+    }
+
+    @keyframes buttonGradient {
+        0%,100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    .meme-button::before {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 200%;
+        top: -50%;
+        left: -100px;
+        transform: rotate(25deg);
+        background: rgba(255,255,255,.22);
+        transition: .6s;
+    }
+
+    .meme-button:hover {
+        transform: translateY(-8px) scale(1.04);
+        box-shadow:
+            0 25px 60px rgba(124,58,237,.55),
+            0 0 30px rgba(0,217,255,.25);
+    }
+
+    .meme-button:hover::before {
+        left: 120%;
+    }
+
+    .meme-button:active {
+        transform: scale(.95);
+    }
+
+    .counter {
+        margin-top: 25px;
+        color: #66667c;
+        font-size: 13px;
+    }
+
+    /* Área onde o meme aparece */
+    .meme-stage {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+    }
+
+    .meme-image {
+        position: absolute;
+        max-width: min(500px, 70vw);
+        max-height: 55vh;
+        object-fit: contain;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(.1) rotate(-20deg);
+        opacity: 0;
+        border-radius: 20px;
+        box-shadow:
+            0 30px 100px rgba(0,0,0,.8),
+            0 0 50px rgba(139,92,246,.35);
+    }
+
+    .meme-image.show {
+        animation: memeIn .8s cubic-bezier(.17,.89,.32,1.28) forwards;
+    }
+
+    @keyframes memeIn {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.1) rotate(-20deg);
+        }
+        70% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.08) rotate(3deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotate(0);
+        }
+    }
+
+    .meme-image.hide {
+        animation: memeOut .5s ease forwards;
+    }
+
+    @keyframes memeOut {
+        to {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.5) rotate(15deg);
+        }
+    }
+
+    /* ================================
+       LIGAÇÃO DO BELUGA
+       ================================ */
+
+    .call {
+        position: fixed;
+        right: 28px;
+        bottom: 28px;
+        width: 360px;
+        height: 150px;
+        z-index: 100;
+        display: none;
+        align-items: center;
+        padding: 18px;
+        gap: 15px;
+        border-radius: 28px;
+        background:
+            linear-gradient(
+                135deg,
+                rgba(29,29,48,.97),
+                rgba(13,13,27,.97)
+            );
+        border: 1px solid rgba(255,255,255,.15);
+        box-shadow:
+            0 25px 80px rgba(0,0,0,.65),
+            0 0 50px rgba(139,92,246,.18);
+        backdrop-filter: blur(20px);
+        transform-origin: 85% 100%;
+    }
+
+    .call.active {
+        display: flex;
+        animation: callAppear 1s cubic-bezier(.16,1,.3,1) forwards,
+                   callShake 1.8s ease-in-out 1s infinite;
+    }
+
+    @keyframes callAppear {
+        0% {
+            opacity: 0;
+            transform:
+                translate(100px, 100px)
+                rotate(20deg)
+                scale(.3);
+        }
+
+        45% {
+            opacity: 1;
+            transform:
+                translate(-15px, -12px)
+                rotate(-7deg)
+                scale(1.08);
+        }
+
+        70% {
+            transform:
+                translate(8px, 4px)
+                rotate(4deg)
+                scale(.97);
+        }
+
+        100% {
+            opacity: 1;
+            transform:
+                translate(0)
+                rotate(0)
+                scale(1);
+        }
+    }
+
+    @keyframes callShake {
+        0%,100% {
+            transform: rotate(0) translate(0,0);
+        }
+        20% {
+            transform: rotate(-2deg) translate(-4px,2px);
+        }
+        40% {
+            transform: rotate(2deg) translate(5px,-2px);
+        }
+        60% {
+            transform: rotate(-1.5deg) translate(-3px,1px);
+        }
+        80% {
+            transform: rotate(1deg) translate(3px,0);
+        }
+    }
+
+    /* Balão de fala */
+    .call::before {
+        content: "";
+        position: absolute;
+        right: 38px;
+        bottom: -18px;
+        width: 35px;
+        height: 35px;
+        background: #11111f;
+        border-right: 1px solid rgba(255,255,255,.12);
+        border-bottom: 1px solid rgba(255,255,255,.12);
+        transform: rotate(45deg);
+    }
+
+    .avatar-wrap {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+    }
+
+    .avatar-ring {
+        position: absolute;
+        inset: 0;
+        border: 2px solid #00ff91;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba(0,255,145,.5);
+        animation: ring 1.3s ease-in-out infinite;
+    }
+
+    @keyframes ring {
+        0%,100% { transform: scale(.95); opacity: .7; }
+        50% { transform: scale(1.1); opacity: .15; }
+    }
+
+    .beluga {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        object-fit: cover;
+        position: relative;
+        z-index: 2;
+        animation: belugaSwing 1.1s ease-in-out infinite;
+        filter: drop-shadow(0 8px 15px rgba(0,0,0,.5));
+    }
+
+    @keyframes belugaSwing {
+        0%,100% {
+            transform: rotate(-8deg) translateY(0) scale(1);
+        }
+        25% {
+            transform: rotate(12deg) translateY(-7px) scale(1.04);
+        }
+        50% {
+            transform: rotate(-5deg) translateY(3px) scale(.96);
+        }
+        75% {
+            transform: rotate(9deg) translateY(-5px) scale(1.03);
+        }
+    }
+
+    .call-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .call-title {
+        font-size: 17px;
+        font-weight: 900;
+        margin-bottom: 4px;
+    }
+
+    .call-subtitle {
+        font-size: 11px;
+        color: #77778e;
+        margin-bottom: 13px;
+    }
+
+    .call-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .call-btn {
+        border: 0;
+        height: 35px;
+        padding: 0 17px;
+        border-radius: 12px;
+        color: white;
+        font-size: 11px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .decline {
+        background: linear-gradient(135deg, #ef4444, #be123c);
+        box-shadow: 0 5px 18px rgba(239,68,68,.25);
+    }
+
+    .decline:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.15);
+    }
+
+    .answer {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .answer:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.15);
+    }
+
+    /* Indicador de chamada */
+    .calling-dots span {
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        margin-left: 2px;
+        border-radius: 50%;
+        background: #00ff91;
+        animation: dot 1s infinite;
+    }
+
+    .calling-dots span:nth-child(2) { animation-delay: .15s; }
+    .calling-dots span:nth-child(3) { animation-delay: .3s; }
+
+    @keyframes dot {
+        0%,100% { transform: translateY(0); opacity: .3; }
+        50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Toast */
+    .toast {
+        position: fixed;
+        top: 90px;
+        left: 50%;
+        transform: translate(-50%, -30px);
+        padding: 12px 22px;
+        border-radius: 14px;
+        background: rgba(15,15,30,.92);
+        border: 1px solid rgba(255,255,255,.1);
+        color: #ddd;
+        font-size: 12px;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 200;
+        transition: .35s;
+    }
+
+    .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    /* Responsividade */
+    @media(max-width: 600px) {
+        .app {
+            width: 94vw;
+            height: 80vh;
+        }
+
+        .topbar {
+            padding: 0 18px;
+        }
+
+        .title {
+            letter-spacing: -3px;
+        }
+
+        .call {
+            right: 12px;
+            bottom: 12px;
+            width: calc(100vw - 24px);
+            max-width: 360px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="app">
+
+    <div class="topbar">
+        <div class="logo">
+            <div class="logo-dot"></div>
+            MEME SYSTEM
+        </div>
+
+        <div class="status">
+            ● ONLINE
+        </div>
+    </div>
+
+    <main class="content">
+        <div class="center">
+
+            <div class="title">
+                <span>MEME</span><br>
+                BUTTON
+            </div>
+
+            <div class="subtitle">
+                sistema ultra avançado de memes
+            </div>
+
+            <button class="meme-button" id="memeButton">
+                🔥 MEME
+            </button>
+
+            <div class="counter">
+                Memes exibidos: <strong id="counter">0</strong>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<!-- Imagem do meme -->
+<div class="meme-stage">
+    <img
+        id="memeImage"
+        class="meme-image"
+        src="file:///C:/Users/Aluno/Downloads/html/images.png"
+        alt="Meme"
+    >
+</div>
+
+<!-- ÁUDIO DA LIGAÇÃO -->
+<audio id="callAudio" preload="auto">
+    <source
+        src="file:///C:/Users/Aluno/Downloads/html/jeremayjimenez-discord-sfx-calling-250633.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+<!-- LIGAÇÃO -->
+<div class="call" id="call">
+
+    <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+
+        <img
+            class="beluga"
+            src="file:///C:/Users/Aluno/Downloads/html/images.png"
+            alt="Beluga"
+        >
+    </div>
+
+    <div class="call-info">
+
+        <div class="call-title">
+            Beluga
+            <span class="calling-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </div>
+
+        <div class="call-subtitle">
+            chamada recebida...
+        </div>
+
+        <div class="call-actions">
+            <button class="call-btn decline" id="decline">
+                ✕ RECUSAR
+            </button>
+
+            <button class="call-btn answer" id="answer">
+                ✓ ATENDER
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast">
+    Sistema iniciado.
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO
+   ============================================================ */
+
+const MEME_PATH =
+    "file:///C:/Users/Aluno/Downloads/html/images.png";
+
+const AUDIO_PATH =
+    "file:///C:/Users/Aluno/Downloads/html/jeremayjimenez-discord-sfx-calling-250633.mp3";
+
+const CALL_INTERVAL = 20000; // 20 segundos
+const CALL_DURATION = 15000; // 15 segundos
+const AUDIO_PLAYS = 3;
+
+
+/* ============================================================
+   ELEMENTOS
+   ============================================================ */
+
+const memeButton = document.getElementById("memeButton");
+const memeImage = document.getElementById("memeImage");
+const counterElement = document.getElementById("counter");
+
+const call = document.getElementById("call");
+const decline = document.getElementById("decline");
+const answer = document.getElementById("answer");
+
+const audio = document.getElementById("callAudio");
+const toast = document.getElementById("toast");
+
+let memeCount = 0;
+let callTimer = null;
+let autoStopTimer = null;
+let audioPlayCount = 0;
+
+
+/* ============================================================
+   GARANTIR OS CAMINHOS
+   ============================================================ */
+
+memeImage.src = MEME_PATH;
+audio.src = AUDIO_PATH;
+
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+
+function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+
+
+/* ============================================================
+   BOTÃO DE MEME
+   ============================================================ */
+
+memeButton.addEventListener("click", () => {
+
+    memeCount++;
+    counterElement.textContent = memeCount;
+
+    // Reinicia a animação
+    memeImage.classList.remove("show", "hide");
+
+    void memeImage.offsetWidth;
+
+    memeImage.classList.add("show");
+
+    // Pequeno efeito no botão
+    memeButton.animate(
+        [
+            { transform: "scale(1)" },
+            { transform: "scale(.92) rotate(-2deg)" },
+            { transform: "scale(1.06) rotate(2deg)" },
+            { transform: "scale(1)" }
+        ],
+        {
+            duration: 400,
+            easing: "cubic-bezier(.17,.89,.32,1.28)"
+        }
+    );
+
+    showToast("🔥 MEME ATIVADO");
+
+    // Remove o meme depois de alguns segundos
+    setTimeout(() => {
+
+        if (!memeImage.matches(":hover")) {
+            memeImage.classList.remove("show");
+            memeImage.classList.add("hide");
+        }
+
+    }, 4500);
+});
+
+
+/* ============================================================
+   FUNÇÃO PARA TOCAR A LIGAÇÃO
+   ============================================================ */
+
+function playCallAudio() {
+
+    audioPlayCount = 0;
+
+    audio.currentTime = 0;
+
+    audio.play()
+        .then(() => {
+            audioPlayCount = 1;
+        })
+        .catch(() => {
+            showToast("🔊 Clique em MEME para liberar o áudio.");
+        });
+}
+
+
+/* ============================================================
+   REPETIR O ÁUDIO ATÉ 3 VEZES
+   ============================================================ */
+
+audio.addEventListener("ended", () => {
+
+    if (!call.classList.contains("active")) {
+        return;
+    }
+
+    if (audioPlayCount < AUDIO_PLAYS) {
+
+        audioPlayCount++;
+
+        audio.currentTime = 0;
+
+        audio.play().catch(() => {});
+
+    } else {
+
+        stopCall();
+    }
+});
+
+
+/* ============================================================
+   MOSTRAR LIGAÇÃO
+   ============================================================ */
+
+function showCall() {
+
+    // Evita duas chamadas simultâneas
+    if (call.classList.contains("active")) {
+        return;
+    }
+
+    call.classList.remove("active");
+
+    void call.offsetWidth;
+
+    call.classList.add("active");
+
+    showToast("📞 Beluga está ligando...");
+
+    playCallAudio();
+
+    /*
+       Mesmo que o áudio tenha duração diferente,
+       a ligação obrigatoriamente termina após 15 segundos.
+    */
+    clearTimeout(autoStopTimer);
+
+    autoStopTimer = setTimeout(() => {
+        stopCall();
+    }, CALL_DURATION);
+}
+
+
+/* ============================================================
+   PARAR LIGAÇÃO
+   ============================================================ */
+
+function stopCall() {
+
+    clearTimeout(autoStopTimer);
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    audioPlayCount = 0;
+
+    call.classList.remove("active");
+}
+
+
+/* ============================================================
+   RECUSAR
+   ============================================================ */
+
+decline.addEventListener("click", () => {
+
+    stopCall();
+
+    showToast("✕ Chamada recusada");
+});
+
+
+/* ============================================================
+   ATENDER
+   ============================================================ */
+
+answer.addEventListener("click", () => {
+
+    stopCall();
+
+    showToast("✓ Chamada atendida");
+
+    // Pequeno efeito visual
+    document.body.animate(
+        [
+            { filter: "brightness(1)" },
+            { filter: "brightness(1.7)" },
+            { filter: "brightness(1)" }
+        ],
+        {
+            duration: 500
+        }
+    );
+});
+
+
+/* ============================================================
+   PRIMEIRA LIGAÇÃO: 20 SEGUNDOS
+   ============================================================ */
+
+callTimer = setInterval(() => {
+
+    showCall();
+
+}, CALL_INTERVAL);
+
+
+/* ============================================================
+   EASTER EGG:
+   CLIQUE TRIPLO NO LOGO
+   ============================================================ */
+
+let logoClicks = 0;
+let logoTimeout;
+
+document.querySelector(".logo").addEventListener("click", () => {
+
+    logoClicks++;
+
+    clearTimeout(logoTimeout);
+
+    logoTimeout = setTimeout(() => {
+        logoClicks = 0;
+    }, 800);
+
+    if (logoClicks === 3) {
+
+        logoClicks = 0;
+
+        showToast("🌀 MODO CAOS ATIVADO");
+
+        document.body.animate(
+            [
+                { transform: "rotate(0deg)" },
+                { transform: "rotate(.5deg)" },
+                { transform: "rotate(-.5deg)" },
+                { transform: "rotate(0deg)" }
+            ],
+            {
+                duration: 800,
+                iterations: 3
+            }
+        );
+    }
+});
+
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+
+showToast("⚡ MEME SYSTEM ONLINE");
+
+console.log(
+    "%c MEME SYSTEM ONLINE ",
+    "background:#7c3aed;color:white;padding:10px;font-weight:bold"
+);
+
+console.log("Meme:", MEME_PATH);
+console.log("Áudio:", AUDIO_PATH);
+console.log("Ligação: a cada 20 segundos");
+console.log("Duração máxima: 15 segundos");
+console.log("Repetições do áudio: 3");
+</script>
+
+</body>
+</html>
